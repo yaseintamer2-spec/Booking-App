@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, ImageBackground, Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { useAuth } from '@clerk/expo';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,10 +10,12 @@ import { Button, GoogleSignInButton } from '@/components/KickoffUI';
 export default function WelcomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { height, width } = useWindowDimensions();
   const { isLoaded, isSignedIn } = useAuth();
   if (isLoaded && isSignedIn) return <Redirect href="/(tabs)" />;
-  return <ImageBackground source={heroImage} resizeMode="cover" style={styles.background}>
-    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(6,13,10,0.46)' }]} />
+  return <View style={styles.background}>
+    <Image source={heroImage} resizeMode="cover" style={[StyleSheet.absoluteFill, { width, height }]} />
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(6,13,10,0.46)' }]} />
     <View style={[styles.content, { paddingTop: Math.max(insets.top, Platform.OS === 'web' ? 32 : 0) + 18, paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 24 : 0) + 24 }]}>
       <View style={styles.topline}><Image source={brandImage} style={styles.mark} accessibilityLabel="KORZA | كورزا logo" /><Text style={styles.wordmark}>KORZA | كورزا</Text><View style={styles.cityBadge}><Feather name="map-pin" size={11} color="#FFFFFF" /><Text style={styles.city}>RIYADH, SA</Text></View></View>
       <View style={styles.hero}><Text style={styles.eyebrow}>THE CITY IS YOUR PITCH</Text><Text style={styles.title}>Find your people.{'\n'}Play your game.</Text><Text style={styles.body}>Book a well-organized 7v7 match in Riyadh. Real pitches, clear details, no guesswork.</Text></View>
@@ -25,11 +27,11 @@ export default function WelcomeScreen() {
         <Text style={styles.legal}>Secure sign-in · Verified players · Riyadh matches</Text>
       </View>
     </View>
-  </ImageBackground>;
+  </View>;
 }
 
 const styles = StyleSheet.create({
-  background: { flex: 1, justifyContent: 'flex-end' },
+  background: { flex: 1, width: '100%', minWidth: 0, overflow: 'hidden', justifyContent: 'flex-end' },
   content: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 24, justifyContent: 'space-between' },
   topline: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mark: { width: 40, height: 40, borderRadius: 12 },

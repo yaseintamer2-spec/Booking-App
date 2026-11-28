@@ -14,7 +14,6 @@ import {
 } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { getGetCurrentUserQueryKey, getGetMatchQueryKey, getMatch, useGetCurrentUser } from '@workspace/api-client-react';
@@ -469,6 +468,13 @@ export default function MatchRegistrationScreen() {
             />
           ) : null}
           <View style={[styles.registrationLocationCard, { borderColor: colors.border, backgroundColor: colors.card }]}>
+            <View style={styles.registrationMatchIntro}>
+              <Text style={[styles.matchKicker, { color: colors.primary }]}>
+                {`7x7 · ${match.durationHours} HOURS · REFEREE INCLUDED`}
+              </Text>
+              <Text style={[styles.matchTitle, { color: colors.foreground }]}>{dateTitle}</Text>
+              <Text style={[styles.matchSubtitle, { color: colors.mutedForeground }]}>{match.pitchName}</Text>
+            </View>
             <View
               style={[styles.registrationHero, { backgroundColor: colors.card }]}
               onLayout={(event) => {
@@ -508,22 +514,8 @@ export default function MatchRegistrationScreen() {
                   </Pressable>
                 ))}
               </ScrollView>
-              <View pointerEvents="none" style={styles.registrationHeroOverlay}>
-                <LinearGradient
-                  colors={['rgba(5,17,26,0.08)', 'rgba(5,17,26,0.3)', 'rgba(5,17,26,0.88)']}
-                  locations={[0, 0.48, 1]}
-                  style={StyleSheet.absoluteFill}
-                />
-                <View style={styles.registrationHeroCopy}>
-                  <Text style={[styles.matchKicker, { color: colors.primary }]}>
-                    {`7x7 · ${match.durationHours} HOURS · REFEREE INCLUDED`}
-                  </Text>
-                  <Text style={[styles.matchTitle, { color: colors.foreground }]}>{dateTitle}</Text>
-                  <Text style={[styles.matchSubtitle, { color: colors.foreground }]}>{match.pitchName}</Text>
-                </View>
-              </View>
-              {pitchPhotos.length > 1 ? <View style={styles.registrationHeroDots}>{pitchPhotos.map((_, index) => <Pressable key={index} accessibilityRole="button" accessibilityLabel={`Show pitch photo ${index + 1} of ${pitchPhotos.length}`} onPress={() => { setActivePitchPhoto(index); pitchPhotoScroll.current?.scrollTo({ x: index * pitchPhotoWidth, animated: true }); }} style={styles.registrationGalleryDotHit}><View style={[styles.registrationGalleryDot, { backgroundColor: index === activePitchPhoto ? colors.googleBlue : 'rgba(232,238,233,.9)' }]} /></Pressable>)}</View> : null}
             </View>
+            {pitchPhotos.length > 1 ? <View style={styles.registrationHeroDots}>{pitchPhotos.map((_, index) => <Pressable key={index} accessibilityRole="button" accessibilityLabel={`Show pitch photo ${index + 1} of ${pitchPhotos.length}`} onPress={() => { setActivePitchPhoto(index); pitchPhotoScroll.current?.scrollTo({ x: index * pitchPhotoWidth, animated: true }); }} style={styles.registrationGalleryDotHit}><View style={[styles.registrationGalleryDot, { backgroundColor: index === activePitchPhoto ? colors.googleBlue : colors.border }]} /></Pressable>)}</View> : null}
             <View style={styles.locationSummary}>
               <View style={styles.locationSummaryCopy}>
                 <View style={styles.locationNameRow}><Feather name="map-pin" size={15} color={colors.primary} /><Text numberOfLines={1} style={[styles.locationName, { color: colors.foreground }]}>{match.area}</Text></View>
@@ -1258,18 +1250,17 @@ const styles = StyleSheet.create({
   previewTagText: { fontSize: 11, fontWeight: '700', letterSpacing: 1 },
   previewCopy: { fontSize: 13, lineHeight: 19 },
   dismissButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginTop: -8, marginRight: -8 },
-  matchKicker: { fontSize: 12, letterSpacing: 1.3, fontWeight: '700', marginTop: 6 },
-  matchTitle: { fontSize: 34, lineHeight: 40, fontWeight: '800', marginTop: 8 },
-  matchSubtitle: { fontSize: 14, marginTop: 3 },
+  registrationMatchIntro: { paddingHorizontal: 16, paddingTop: 15, paddingBottom: 13, gap: 3 },
+  matchKicker: { fontSize: 11, letterSpacing: 1.2, fontWeight: '700' },
+  matchTitle: { fontSize: 29, lineHeight: 35, fontWeight: '800', marginTop: 2 },
+  matchSubtitle: { fontSize: 14, marginTop: 1 },
   registrationLocationCard: { marginTop: 4, marginBottom: 14, borderWidth: 1, borderRadius: 22, overflow: 'hidden' },
   registrationHero: { height: 270, overflow: 'hidden', position: 'relative' },
   registrationHeroScroller: { width: '100%', height: 270, flexGrow: 0 },
   registrationHeroSlides: { alignItems: 'stretch' },
   registrationHeroSlide: { height: 270, justifyContent: 'flex-end', flexShrink: 0, overflow: 'hidden', position: 'relative' },
   registrationHeroSlideImage: { position: 'absolute', top: 0, left: 0, height: '100%' },
-  registrationHeroOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, justifyContent: 'flex-end' },
-  registrationHeroCopy: { paddingHorizontal: 18, paddingBottom: 14 },
-  registrationHeroDots: { position: 'absolute', left: 0, right: 0, bottom: -4, zIndex: 5, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', minHeight: 44 },
+  registrationHeroDots: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', minHeight: 40 },
   locationSummary: { minHeight: 112, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 15, paddingVertical: 8 },
   locationSummaryCopy: { flex: 1, minWidth: 0 },
   locationNameRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },

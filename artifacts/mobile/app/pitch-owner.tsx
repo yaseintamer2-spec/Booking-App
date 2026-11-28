@@ -123,7 +123,7 @@ export default function PitchOwnerScreen() {
 }
 
 function QuickStat({ label, value, tone, colors }: { label: string; value: string; tone: string; colors: ReturnType<typeof useColors> }) {
-  return <View style={styles.quickStat}><Text style={[styles.statValue, { color: tone }]}>{value}</Text><Text numberOfLines={1} style={[styles.statLabel, { color: colors.mutedForeground }]}>{label}</Text></View>;
+  return <View style={styles.quickStat}><Text style={[styles.statValue, { color: tone }]}>{value}</Text><Text numberOfLines={2} style={[styles.statLabel, { color: colors.mutedForeground }]}>{label}</Text></View>;
 }
 
 function OwnerToggle({ label, value, onPress, colors }: { label: string; value: boolean; onPress: () => void; colors: ReturnType<typeof useColors> }) {

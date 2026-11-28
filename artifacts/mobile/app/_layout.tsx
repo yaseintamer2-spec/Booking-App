@@ -64,11 +64,11 @@ function RootLayoutNav() {
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     const style = document.createElement('style');
-    style.dataset.kickoffInputFocus = 'true';
-    style.textContent = 'input:focus, textarea:focus { outline: none !important; box-shadow: none !important; }';
+    style.dataset.kickoffFocusVisibility = 'true';
+    style.textContent = `:where(input, textarea, select, button, a, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible { outline: 3px solid ${colors.primary} !important; outline-offset: 3px; }`;
     document.head.appendChild(style);
     return () => style.remove();
-  }, []);
+  }, [colors.primary]);
   return (
     <>
     <StatusBar style="light" />

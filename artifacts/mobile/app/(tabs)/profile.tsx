@@ -237,11 +237,11 @@ function chooseBrowserImage(): Promise<File | null> {
 
 const styles = StyleSheet.create({
   profileCard: { borderWidth: 1, borderRadius: 18, padding: 20, alignItems: 'center', marginTop: 4 },
-  avatarWrap: { width: 88, height: 88, marginTop: 3, marginBottom: 8 },
-  avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: 3, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  avatarWrap: { width: 152, height: 88, marginTop: 3, marginBottom: 8 },
+  avatar: { position: 'absolute', left: 32, top: 0, width: 88, height: 88, borderRadius: 44, borderWidth: 3, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarImage: { width: '100%', height: '100%', borderRadius: 44 },
-  avatarPositionBadge: { position: 'absolute', left: -7, bottom: -4 },
-  cameraBadge: { position: 'absolute', right: -7, bottom: -7, width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
+  avatarPositionBadge: { position: 'absolute', left: 25, bottom: -4 },
+  cameraBadge: { position: 'absolute', right: 0, bottom: 0, width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
   initial: { fontSize: 37, fontWeight: '800' },
   photoAction: { paddingVertical: 8, paddingHorizontal: 10 },
   photoActionText: { fontSize: 12, fontWeight: '700' },
