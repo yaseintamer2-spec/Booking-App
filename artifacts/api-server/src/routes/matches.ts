@@ -1226,6 +1226,7 @@ router.get("/me/registrations", requireAuth, async (_req, res): Promise<void> =>
       bookedCount: matchesTable.bookedCount,
       capacity: matchesTable.capacity,
       priceHalalas: matchesTable.priceHalalas,
+      isDemo: matchesTable.isDemo,
       refereeUserId: matchesTable.refereeUserId,
       liveStatus: matchesTable.liveStatus,
     },

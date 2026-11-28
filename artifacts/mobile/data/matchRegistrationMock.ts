@@ -50,6 +50,8 @@ export type RegistrationCurrentUser = {
   avatarUrl: string | null;
 };
 
+const sampleMatchStartsAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+
 // Mock data only: replace this fixture with the match and participant API later.
 export const matchRegistrationMock: {
   match: RegistrationMatch;
@@ -58,7 +60,7 @@ export const matchRegistrationMock: {
 } = {
   match: {
     id: 'riyadh-thursday-7v7',
-    startsAt: '2026-11-26T18:00:00.000Z',
+    startsAt: sampleMatchStartsAt,
     pitchName: 'Al Malqa Arena',
     area: 'Al Malqa, Riyadh',
     address: 'King Abdulaziz Road, Al Malqa, Riyadh',
@@ -67,7 +69,7 @@ export const matchRegistrationMock: {
       require('../assets/images/home-pitch-hero.jpg'),
       require('../assets/images/home-stadium-sunset.png'),
     ],
-    pricePerPlayer: 30,
+    pricePerPlayer: 0,
     durationHours: 2,
     maxGoalkeepers: 2,
     maxPlayers: 14,
@@ -114,7 +116,7 @@ export const sampleMatchListing: Match = {
   waterIncluded: true,
   imageUrl: matchRegistrationMock.match.imageUrl || '',
   imageUrls: ['local:football-match-card', 'local:home-pitch-hero', 'local:home-stadium-sunset'],
-  isDemo: false,
+  isDemo: true,
   createdAt: matchRegistrationMock.match.startsAt,
 };
 
