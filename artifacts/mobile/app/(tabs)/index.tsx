@@ -61,8 +61,9 @@ export default function HomeScreen() {
   }, [getToken, isSignedIn]);
   const allPublicMatches = matches.data ?? [];
   const registeredMatch = allPublicMatches.find((match) => match.id === nextMatch?.id);
-  const publicMatches = registeredMatch
-    ? [registeredMatch, ...allPublicMatches.filter((match) => match.id !== registeredMatch.id)]
+  const featuredMatch = registeredMatch ?? allPublicMatches.find((match) => match.isDemo);
+  const publicMatches = featuredMatch
+    ? [featuredMatch, ...allPublicMatches.filter((match) => match.id !== featuredMatch.id)]
     : allPublicMatches;
   const listedMatches = publicMatches.length ? publicMatches.slice(0, 2) : isLocalPreviewMode ? [sampleMatchListing] : [];
   const showNextMatchCard = !!nextMatch && !listedMatches.some((match) => match.id === nextMatch.id);
