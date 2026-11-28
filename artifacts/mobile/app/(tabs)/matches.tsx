@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   activeFilterDot: { width: 6, height: 6, borderRadius: 3 },
   activeFilterText: { flex: 1, fontSize: 10, fontWeight: '700' },
   clearMini: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  sheetBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(5,3,20,.58)' },
+  sheetBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'transparent' },
   filterSheet: { width: '100%', maxWidth: 560, alignSelf: 'center', borderWidth: 1, borderBottomWidth: 0, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 20, paddingTop: 10, paddingBottom: 26 },
   sheetHandle: { width: 42, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 },
