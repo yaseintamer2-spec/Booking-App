@@ -59,8 +59,13 @@ export default function HomeScreen() {
     });
     return () => { active = false; };
   }, [getToken, isSignedIn]);
-  const publicMatches = matches.data?.filter((match) => match.id !== nextMatch?.id) ?? [];
+  const allPublicMatches = matches.data ?? [];
+  const registeredMatch = allPublicMatches.find((match) => match.id === nextMatch?.id);
+  const publicMatches = registeredMatch
+    ? [registeredMatch, ...allPublicMatches.filter((match) => match.id !== registeredMatch.id)]
+    : allPublicMatches;
   const listedMatches = publicMatches.length ? publicMatches.slice(0, 2) : isLocalPreviewMode ? [sampleMatchListing] : [];
+  const showNextMatchCard = !!nextMatch && !listedMatches.some((match) => match.id === nextMatch.id);
   const firstName = user.data?.name.trim().split(/\s+/)[0];
   const openMatch = (id: string) => router.push(id === sampleMatchListing.id ? '/match-registration' : { pathname: '/match-registration', params: { id } });
   const quickActions = [
@@ -83,7 +88,7 @@ export default function HomeScreen() {
     <View style={styles.quickGrid}>{quickActions.map((action) => <Pressable key={action.label} accessibilityRole="button" onPress={() => router.push(action.path as never)} style={({ pressed }) => [styles.quickAction, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? .78 : 1 }]}><View style={[styles.quickIcon, { backgroundColor: `${colors[action.tone]}14` }]}><Feather name={action.icon} size={18} color={colors[action.tone]} /></View><Text style={[styles.quickTitle, { color: colors.foreground }]}>{action.label}</Text><Text style={[styles.quickCaption, { color: colors.mutedForeground }]}>{action.caption}</Text></Pressable>)}</View>
 
     {nextMatchError ? <Text accessibilityRole="alert" style={[styles.nextMatchError, { color: colors.destructive }]}>{nextMatchError}</Text> : null}
-    {nextMatch ? <Pressable accessibilityRole="button" accessibilityLabel={`Open your next match at ${nextMatch.venueName}`} onPress={() => router.push({ pathname: '/match-registration', params: { id: nextMatch.id } })} style={({ pressed }) => [styles.nextMatchCard, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? .78 : 1 }]}><View style={[styles.nextMatchIcon, { backgroundColor: `${colors.primary}18` }]}><Feather name="calendar" size={18} color={colors.primary} /></View><View style={{ flex: 1 }}><Text style={[styles.nextMatchKicker, { color: colors.primary }]}>YOUR NEXT MATCH</Text><Text style={[styles.nextMatchTitle, { color: colors.foreground }]}>{nextMatch.venueName}</Text><Text style={[styles.nextMatchMeta, { color: colors.mutedForeground }]}>{nextMatch.neighborhood} · {formatRiyadhDate(nextMatch.startsAt)} · {formatRiyadhTime(nextMatch.startsAt)}</Text></View><Feather name="chevron-right" size={18} color={colors.primary} /></Pressable> : null}
+    {showNextMatchCard ? <Pressable accessibilityRole="button" accessibilityLabel={`Open your next match at ${nextMatch.venueName}`} onPress={() => router.push({ pathname: '/match-registration', params: { id: nextMatch.id } })} style={({ pressed }) => [styles.nextMatchCard, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? .78 : 1 }]}><View style={[styles.nextMatchIcon, { backgroundColor: `${colors.primary}18` }]}><Feather name="calendar" size={18} color={colors.primary} /></View><View style={{ flex: 1 }}><Text style={[styles.nextMatchKicker, { color: colors.primary }]}>YOUR NEXT MATCH</Text><Text style={[styles.nextMatchTitle, { color: colors.foreground }]}>{nextMatch.venueName}</Text><Text style={[styles.nextMatchMeta, { color: colors.mutedForeground }]}>{nextMatch.neighborhood} · {formatRiyadhDate(nextMatch.startsAt)} · {formatRiyadhTime(nextMatch.startsAt)}</Text></View><Feather name="chevron-right" size={18} color={colors.primary} /></Pressable> : null}
 
     <SectionTitle kicker="PICK UP WHERE YOU LEFT OFF" title="Upcoming matches" action="See all" onAction={() => router.push('/(tabs)/matches')} />
     {matches.isLoading && !isLocalPreviewMode ? <LoadingState /> : listedMatches.length ? listedMatches.map(match => <MatchCard key={match.id} match={match} onPress={() => openMatch(match.id)} />) :
