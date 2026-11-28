@@ -7,7 +7,7 @@ import { useAuth } from '@clerk/expo';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { getGetCurrentUserQueryKey, useGetCurrentUser } from '@workspace/api-client-react';
-import { BrandHeader, EmptyState, Screen, cardImage, formatRiyadhDate, formatRiyadhTime } from '@/components/KickoffUI';
+import { BrandHeader, EmptyState, PhotoPagination, Screen, cardImage, formatRiyadhDate, formatRiyadhTime } from '@/components/KickoffUI';
 import { apiBaseUrl } from '@/lib/apiBaseUrl';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import { CheckInQrModal } from '@/components/CheckInQrModal';
@@ -44,7 +44,7 @@ function BookingPhotos({ photos, venue }: { photos: (string | number)[]; venue: 
     <ScrollView ref={scrollRef} horizontal pagingEnabled nestedScrollEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={event => setActive(Math.min(gallery.length - 1, Math.round(event.nativeEvent.contentOffset.x / width)))}>
       {gallery.map((photo, index) => <ImageBackground key={`${index}-${String(photo).slice(0, 32)}`} source={failedPhotos[index] || typeof photo === 'number' && photo === cardImage ? cardImage : typeof photo === 'number' ? photo : { uri: photo }} onError={() => setFailedPhotos(current => ({ ...current, [index]: true }))} resizeMode="cover" accessibilityLabel={`${venue} pitch photo ${index + 1} of ${gallery.length}`} style={[photoStyles.image, { width }]}><View style={photoStyles.shade} /><Text style={photoStyles.photoCount}>{index + 1} / {gallery.length}</Text></ImageBackground>)}
     </ScrollView>
-    {gallery.length > 1 ? <View style={photoStyles.dots}>{gallery.map((_, index) => <Pressable key={index} accessibilityRole="button" accessibilityLabel={`Show pitch photo ${index + 1} of ${gallery.length}`} onPress={() => { setActive(index); scrollRef.current?.scrollTo({ x: index * width, animated: true }); }} style={photoStyles.dotHit}><View style={[photoStyles.dot, { backgroundColor: active === index ? colors.primary : 'rgba(255,255,255,.75)' }]} /></Pressable>)}</View> : null}
+    <PhotoPagination count={gallery.length} activeIndex={active} onSelect={(index) => { setActive(index); scrollRef.current?.scrollTo({ x: index * width, animated: true }); }} />
   </View>;
 }
 
@@ -184,7 +184,7 @@ const matchViewStyles = StyleSheet.create({
   matchDetailsButton: { minHeight: 43, borderWidth: 1, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 13, marginTop: 11, marginBottom: 2 },
   matchDetailsButtonText: { fontSize: 12, fontWeight: '900' },
 });
-const photoStyles = StyleSheet.create({ wrap: { height: 196, borderRadius: 17, overflow: 'hidden', marginBottom: 14, backgroundColor: '#10231A' }, image: { height: 196, justifyContent: 'flex-start' }, shade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(18,10,51,0.16)' }, photoCount: { alignSelf: 'flex-end', color: '#FFFFFF', backgroundColor: 'rgba(18,10,51,0.76)', fontSize: 10, fontWeight: '800', overflow: 'hidden', borderRadius: 15, paddingHorizontal: 9, paddingVertical: 5, margin: 10 }, dots: { position: 'absolute', bottom: 7, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }, dotHit: { minWidth: 30, minHeight: 28, alignItems: 'center', justifyContent: 'center' }, dot: { width: 7, height: 7, borderRadius: 4 } });
+const photoStyles = StyleSheet.create({ wrap: { height: 196, borderRadius: 17, overflow: 'hidden', marginBottom: 14, backgroundColor: '#10231A' }, image: { height: 196, justifyContent: 'flex-start' }, shade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(18,10,51,0.16)' }, photoCount: { alignSelf: 'flex-end', color: '#FFFFFF', backgroundColor: 'rgba(18,10,51,0.76)', fontSize: 10, fontWeight: '800', overflow: 'hidden', borderRadius: 15, paddingHorizontal: 9, paddingVertical: 5, margin: 10 } });
 
 function RatingStars({ value, onChange }: { value: number; onChange: (rating: number) => void }) {
   const colors = useColors();

@@ -3,7 +3,7 @@ import { ImageBackground, Linking, Pressable, ScrollView, Share, StyleSheet, Tex
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { getGetCurrentUserQueryKey, getGetMatchQueryKey, useGetCurrentUser, useGetMatch } from '@workspace/api-client-react';
-import { BrandHeader, Button, EmptyState, LoadingState, Screen, formatRiyadhDate, formatRiyadhTime, formatSar, heroImage } from '@/components/KickoffUI';
+import { BrandHeader, Button, EmptyState, LoadingState, PhotoPagination, Screen, formatRiyadhDate, formatRiyadhTime, formatSar, heroImage } from '@/components/KickoffUI';
 import { useColors } from '@/hooks/useColors';
 
 export default function MatchDetailScreen() {
@@ -64,29 +64,15 @@ export default function MatchDetailScreen() {
                    {match.data.isDemo ? 'DEMO LISTING · 7V7' : 'OPEN GAME · 7V7'}
                  </Text>
                </View>
-               <View style={styles.coverText}>
+               <View style={[styles.coverText, photos.length > 1 && styles.coverTextWithDots]}>
                  <Text style={[styles.title, { color: colors.foreground }]}>{match.data.venueName}</Text>
                  <Text style={[styles.location, { color: colors.secondaryForeground }]}>{match.data.neighborhood}  ·  RIYADH</Text>
                </View>
              </ImageBackground>
            ))}
          </ScrollView>
+         <PhotoPagination count={photos.length} activeIndex={activePhoto} onSelect={goToPhoto} />
        </View>
-       {photos.length > 1 ? (
-         <View style={styles.galleryDots}>
-           {photos.map((_, index) => (
-             <Pressable
-               key={index}
-               accessibilityRole="button"
-               accessibilityLabel={`Show pitch photo ${index + 1} of ${photos.length}`}
-               onPress={() => goToPhoto(index)}
-               style={styles.galleryDotHit}
-             >
-               <View style={[styles.galleryDot, { backgroundColor: index === activePhoto ? colors.googleBlue : 'rgba(232,238,233,.72)' }]} />
-             </Pressable>
-           ))}
-         </View>
-       ) : null}
        <Text style={[styles.kicker, { color: colors.primary }]}>YOUR NEXT TWO HOURS</Text><Text style={[styles.heading, { color: colors.foreground }]}>{date ? formatRiyadhDate(date) : ''}</Text>
        <View style={[styles.timeCard, { backgroundColor: colors.card, borderColor: colors.border }]}><View style={styles.timeBlock}><Text style={[styles.label, { color: colors.mutedForeground }]}>KICKOFF · RIYADH</Text><Text style={[styles.time, { color: colors.foreground }]}>{date ? formatRiyadhTime(date) : ''}</Text></View><View style={[styles.vertical, { backgroundColor: colors.border }]} /><View style={styles.timeBlock}><Text style={[styles.label, { color: colors.mutedForeground }]}>DURATION</Text><Text style={[styles.time, { color: colors.foreground }]}>{match.data.durationMinutes === 120 ? '2 hours' : `${match.data.durationMinutes} min`}</Text></View></View>
       <View style={[styles.details, { borderColor: colors.border }]}><DetailRow icon="map-pin" label="VENUE" value={match.data.address} colors={colors} /><DetailRow icon="users" label="FORMAT" value={`${match.data.format} · ${match.data.capacity} players`} colors={colors} /><DetailRow icon="user-check" label="PLAYERS" value={`${match.data.spotsRemaining} spots remaining`} colors={colors} /><DetailRow icon="shield" label="REFEREE" value={match.data.refereeIncluded ? 'Included in the match' : 'Not included'} colors={colors} /><DetailRow icon="droplet" label="WATER" value={match.data.waterIncluded ? 'Provided at the pitch' : 'Please bring your own'} colors={colors} /></View>
@@ -102,12 +88,10 @@ function DetailRow({ icon, label, value, colors }: { icon: string; label: string
 const styles = StyleSheet.create({
   gallery: { height: 235, overflow: 'hidden', borderRadius: 20 },
   cover: { height: 235, borderRadius: 20, overflow: 'hidden', justifyContent: 'space-between', padding: 17 },
-  galleryDots: { height: 34, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  galleryDotHit: { minWidth: 36, minHeight: 34, alignItems: 'center', justifyContent: 'center' },
-  galleryDot: { width: 7, height: 7, borderRadius: 4 },
   pill: { alignSelf: 'flex-start', paddingHorizontal: 11, paddingVertical: 8, borderRadius: 20 },
   pillText: { fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   coverText: { gap: 5 },
+  coverTextWithDots: { marginBottom: 42 },
   title: { fontFamily: 'Georgia', fontSize: 28 },
   location: { fontSize: 10, letterSpacing: 1 },
   kicker: { fontSize: 10, letterSpacing: 1.6, fontWeight: '700', marginTop: 23 },

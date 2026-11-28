@@ -235,6 +235,18 @@ export function SectionTitle({ kicker, title, action, onAction }: { kicker?: str
   return <View style={styles.sectionTitleRow}><View>{kicker ? <Text style={[styles.eyebrow, { color: colors.primary }]}>{kicker}</Text> : null}<Text style={[styles.sectionTitle, { color: colors.foreground }]}>{title}</Text></View>{action ? <Pressable onPress={onAction}><Text style={[styles.actionText, { color: colors.primary }]}>{action}</Text></Pressable> : null}</View>;
 }
 
+export function PhotoPagination({ count, activeIndex, onSelect }: { count: number; activeIndex: number; onSelect: (index: number) => void }) {
+  const colors = useColors();
+  if (count < 2) return null;
+  return <View style={styles.photoPaginationOverlay}>
+    <View style={styles.photoPaginationTrack}>
+      {Array.from({ length: count }, (_, index) => <Pressable key={index} accessibilityRole="button" accessibilityLabel={`Show pitch photo ${index + 1} of ${count}`} accessibilityState={{ selected: activeIndex === index }} onPress={() => onSelect(index)} style={styles.photoPaginationHit}>
+        <View style={[styles.photoPaginationDot, { backgroundColor: activeIndex === index ? colors.googleBlue : 'rgba(255,255,255,.22)' }]} />
+      </Pressable>)}
+    </View>
+  </View>;
+}
+
 export function MatchCard({ match, compact = false, recommended = false, onPress }: { match: Match; compact?: boolean; recommended?: boolean; onPress?: () => void }) {
   const colors = useColors();
   const start = new Date(match.startsAt);
@@ -269,7 +281,7 @@ export function MatchCard({ match, compact = false, recommended = false, onPress
           {gallery.length === 1 ? <View style={styles.photoVenue}><Text style={[styles.venueName, { color: colors.foreground }]}>{match.venueName}</Text><Text style={[styles.venueLocation, { color: colors.secondaryForeground }]}>{match.neighborhood}  /  {day}</Text></View> : null}
         </ImageBackground></Pressable>)}
       </ScrollView>
-      {gallery.length > 1 ? <View style={styles.galleryDots}>{gallery.map((_, index) => <Pressable key={index} accessibilityRole="button" accessibilityLabel={`Show pitch photo ${index + 1} of ${gallery.length}`} onPress={() => goToPhoto(index)} style={styles.galleryDotHit}><View style={[styles.galleryDot, { backgroundColor: index === activePhoto ? colors.googleBlue : 'rgba(232,238,233,.72)' }]} /></Pressable>)}</View> : null}
+      <PhotoPagination count={gallery.length} activeIndex={activePhoto} onSelect={goToPhoto} />
     </View>
     <Pressable accessibilityRole="button" accessibilityLabel={`${match.venueName}, ${/^https?:\/\//i.test(match.address || '') ? 'Google Maps location available' : match.address}, ${formatSar(match.priceHalalas)} per player. Open match registration.`} onPress={onPress} style={styles.matchBody}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 16, paddingTop: 12 }}><Text style={[styles.ageGroupPill, { color: colors.violet, backgroundColor: `${colors.violet}20` }]}>AGES {match.ageGroup.replace('-', '–')}</Text>{recommended ? <Text accessibilityLabel="Recommended age group for you" style={[styles.ageGroupPill, { color: colors.primaryForeground, backgroundColor: colors.primary }]}>RECOMMENDED</Text> : null}</View>
@@ -363,9 +375,10 @@ const styles = StyleSheet.create({
   matchCard: { borderWidth: 1, borderRadius: 20, overflow: 'hidden', marginBottom: 18, shadowColor: '#20392C', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.06, shadowRadius: 12, elevation: 2 },
   gallery: { height: 240, overflow: 'hidden' },
   matchPhoto: { height: 240, justifyContent: 'space-between', padding: 18 },
-  galleryDots: { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  galleryDotHit: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  galleryDot: { width: 7, height: 7, borderRadius: 4 },
+  photoPaginationOverlay: { position: 'absolute', bottom: 8, left: 0, right: 0, alignItems: 'center', zIndex: 2 },
+  photoPaginationTrack: { minHeight: 36, borderWidth: 1, borderColor: 'rgba(255,255,255,.7)', borderRadius: 20, backgroundColor: 'rgba(5,12,8,.68)', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 3 },
+  photoPaginationHit: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
+  photoPaginationDot: { width: 9, height: 9, borderRadius: 5, borderWidth: 1.5, borderColor: '#FFFFFF' },
   matchBody: { flex: 1 },
   ageGroupPill: { minHeight: 25, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 5, overflow: 'hidden', fontSize: 10, letterSpacing: .25, fontWeight: '800' },
   photoShade: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(5,12,8,0.25)' },

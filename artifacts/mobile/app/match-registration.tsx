@@ -22,7 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import QRCode from 'react-native-qrcode-svg';
 import { NotificationsButton } from '@/components/NotificationsButton';
 import { LiveScoreboard, type LiveView } from '@/components/LiveScoreboard';
-import { EmptyState, LoadingState, Screen } from '@/components/KickoffUI';
+import { EmptyState, LoadingState, PhotoPagination, Screen } from '@/components/KickoffUI';
 import { apiBaseUrl } from '@/lib/apiBaseUrl';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import { useColors } from '@/hooks/useColors';
@@ -514,8 +514,8 @@ export default function MatchRegistrationScreen() {
                   </Pressable>
                 ))}
               </ScrollView>
+              <PhotoPagination count={pitchPhotos.length} activeIndex={activePitchPhoto} onSelect={(index) => { setActivePitchPhoto(index); pitchPhotoScroll.current?.scrollTo({ x: index * pitchPhotoWidth, animated: true }); }} />
             </View>
-            {pitchPhotos.length > 1 ? <View style={styles.registrationHeroDots}>{pitchPhotos.map((_, index) => <Pressable key={index} accessibilityRole="button" accessibilityLabel={`Show pitch photo ${index + 1} of ${pitchPhotos.length}`} onPress={() => { setActivePitchPhoto(index); pitchPhotoScroll.current?.scrollTo({ x: index * pitchPhotoWidth, animated: true }); }} style={styles.registrationGalleryDotHit}><View style={[styles.registrationGalleryDot, { backgroundColor: index === activePitchPhoto ? colors.googleBlue : colors.border }]} /></Pressable>)}</View> : null}
             <View style={styles.locationSummary}>
               <View style={styles.locationSummaryCopy}>
                 <View style={styles.locationNameRow}><Feather name="map-pin" size={15} color={colors.primary} /><Text numberOfLines={1} style={[styles.locationName, { color: colors.foreground }]}>{match.area}</Text></View>
@@ -1260,14 +1260,11 @@ const styles = StyleSheet.create({
   registrationHeroSlides: { alignItems: 'stretch' },
   registrationHeroSlide: { height: 270, justifyContent: 'flex-end', flexShrink: 0, overflow: 'hidden', position: 'relative' },
   registrationHeroSlideImage: { position: 'absolute', top: 0, left: 0, height: '100%' },
-  registrationHeroDots: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', minHeight: 40 },
   locationSummary: { minHeight: 112, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 15, paddingVertical: 8 },
   locationSummaryCopy: { flex: 1, minWidth: 0 },
   locationNameRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   locationName: { fontSize: 14, fontWeight: '800', flexShrink: 1 },
   locationAddress: { fontSize: 11, lineHeight: 16, marginTop: 5 },
-  registrationGalleryDotHit: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  registrationGalleryDot: { width: 7, height: 7, borderRadius: 4 },
   photoViewer: { flex: 1, backgroundColor: 'rgba(0,0,0,.97)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
   fullSizePhoto: { width: '100%', height: '82%' },
   photoViewerClose: { position: 'absolute', right: 14, width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(15,20,18,.72)', alignItems: 'center', justifyContent: 'center' },
